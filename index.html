@@ -1,0 +1,1049 @@
+# Mã nguồn website Gia Tộc Võ Văn
+
+```html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gia Tộc Võ Văn</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Noto Serif', serif;
+      background:#f6efe4;
+      color:#3d2a1d;
+      line-height:1.6;
+    }
+
+    a{
+      text-decoration:none;
+    }
+
+    img{
+      width:100%;
+      display:block;
+    }
+
+    .container{
+      width:90%;
+      max-width:1400px;
+      margin:auto;
+    }
+
+    /* HEADER */
+
+    header{
+      background:linear-gradient(to right,#5f0000,#7b0000,#530000);
+      color:white;
+      position:sticky;
+      top:0;
+      z-index:999;
+      box-shadow:0 3px 10px rgba(0,0,0,0.3);
+    }
+
+    .top-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:18px 0;
+      gap:20px;
+    }
+
+    .logo-area{
+      display:flex;
+      align-items:center;
+      gap:18px;
+    }
+
+    .logo-circle{
+      width:90px;
+      height:90px;
+      border:4px solid #d9b35b;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:40px;
+      color:#f2d38b;
+      background:rgba(255,255,255,0.05);
+      box-shadow:0 0 10px rgba(255,255,255,0.2);
+    }
+
+    .site-title{
+      font-size:50px;
+      font-weight:700;
+      font-family:'Cinzel', serif;
+      color:#f7d889;
+      line-height:1.1;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:15px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    nav ul li a{
+      color:white;
+      padding:15px 20px;
+      border:1px solid rgba(255,255,255,0.15);
+      border-radius:12px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      transition:0.3s;
+      font-size:18px;
+      background:rgba(255,255,255,0.03);
+    }
+
+    nav ul li a:hover{
+      background:#b8860b;
+      transform:translateY(-2px);
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:620px;
+      background:
+      linear-gradient(rgba(0,0,0,0.35),rgba(0,0,0,0.35)),
+      url('https://images.unsplash.com/photo-1524492412937-b28074a5d7da?q=80&w=1600&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      align-items:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero::after{
+      content:'';
+      position:absolute;
+      inset:0;
+      background:linear-gradient(to right,rgba(0,0,0,0.6),rgba(0,0,0,0.1));
+    }
+
+    .hero-content{
+      position:relative;
+      z-index:2;
+      max-width:700px;
+      color:white;
+    }
+
+    .hero-content h1{
+      font-size:82px;
+      line-height:1.1;
+      margin-bottom:20px;
+      color:#ffe4a1;
+      text-shadow:2px 2px 8px rgba(0,0,0,0.5);
+    }
+
+    .hero-content p{
+      font-size:26px;
+      margin-bottom:35px;
+    }
+
+    .hero-btns{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:16px 32px;
+      border-radius:12px;
+      font-size:18px;
+      transition:0.3s;
+      font-weight:bold;
+      display:inline-block;
+    }
+
+    .btn-primary{
+      background:#b8860b;
+      color:white;
+    }
+
+    .btn-primary:hover{
+      background:#d4a017;
+      transform:translateY(-3px);
+    }
+
+    .btn-outline{
+      border:2px solid white;
+      color:white;
+    }
+
+    .btn-outline:hover{
+      background:white;
+      color:#7b0000;
+    }
+
+    /* SECTION TITLE */
+
+    .section-title{
+      text-align:center;
+      margin-bottom:50px;
+    }
+
+    .section-title h2{
+      font-size:42px;
+      color:#7b0000;
+      margin-bottom:10px;
+    }
+
+    .section-title p{
+      color:#6b5b4b;
+      font-size:18px;
+    }
+
+    section{
+      padding:80px 0;
+    }
+
+    /* NEWS */
+
+    .news-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:30px;
+    }
+
+    .news-card{
+      background:white;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+      transition:0.3s;
+    }
+
+    .news-card:hover{
+      transform:translateY(-8px);
+    }
+
+    .news-content{
+      padding:25px;
+    }
+
+    .news-content h3{
+      color:#7b0000;
+      margin-bottom:15px;
+      font-size:24px;
+    }
+
+    .news-content p{
+      margin-bottom:20px;
+      color:#555;
+    }
+
+    .news-meta{
+      display:flex;
+      justify-content:space-between;
+      font-size:14px;
+      color:#777;
+    }
+
+    /* GALLERY */
+
+    .gallery{
+      background:#fff7ea;
+    }
+
+    .gallery-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .gallery-item{
+      border-radius:18px;
+      overflow:hidden;
+      position:relative;
+      height:250px;
+      cursor:pointer;
+      box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .gallery-item img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:0.4s;
+    }
+
+    .gallery-item:hover img{
+      transform:scale(1.1);
+    }
+
+    .gallery-overlay{
+      position:absolute;
+      inset:0;
+      background:linear-gradient(to top,rgba(0,0,0,0.7),transparent);
+      display:flex;
+      align-items:flex-end;
+      padding:20px;
+      color:white;
+      font-size:20px;
+      font-weight:bold;
+    }
+
+    /* GIA PHA */
+
+    .giapha-wrapper{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:50px;
+      align-items:center;
+    }
+
+    .giapha-image img{
+      border-radius:25px;
+      box-shadow:0 15px 35px rgba(0,0,0,0.2);
+    }
+
+    .giapha-content h2{
+      font-size:44px;
+      color:#7b0000;
+      margin-bottom:20px;
+    }
+
+    .giapha-content p{
+      margin-bottom:18px;
+      font-size:18px;
+      color:#555;
+    }
+
+    .feature-list{
+      margin:25px 0;
+    }
+
+    .feature-list li{
+      list-style:none;
+      margin-bottom:15px;
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      font-size:18px;
+    }
+
+    .feature-list i{
+      color:#b8860b;
+      margin-top:4px;
+    }
+
+    /* KHUYEN HOC */
+
+    .scholarship{
+      background:linear-gradient(to right,#6d0000,#8d0000);
+      color:white;
+    }
+
+    .scholarship .section-title h2,
+    .scholarship .section-title p{
+      color:white;
+    }
+
+    .scholar-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .scholar-card{
+      background:rgba(255,255,255,0.08);
+      padding:30px;
+      border-radius:20px;
+      text-align:center;
+      border:1px solid rgba(255,255,255,0.1);
+      backdrop-filter:blur(6px);
+      transition:0.3s;
+    }
+
+    .scholar-card:hover{
+      transform:translateY(-8px);
+      background:rgba(255,255,255,0.15);
+    }
+
+    .scholar-card i{
+      font-size:50px;
+      margin-bottom:20px;
+      color:#ffd777;
+    }
+
+    .scholar-card h3{
+      margin-bottom:15px;
+      font-size:28px;
+    }
+
+    /* CONTACT */
+
+    .contact-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:start;
+    }
+
+    .contact-info{
+      background:white;
+      padding:40px;
+      border-radius:25px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .contact-info h3{
+      font-size:34px;
+      margin-bottom:20px;
+      color:#7b0000;
+    }
+
+    .contact-item{
+      display:flex;
+      gap:18px;
+      margin-bottom:25px;
+      align-items:flex-start;
+    }
+
+    .contact-item i{
+      width:55px;
+      height:55px;
+      background:#7b0000;
+      color:white;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:20px;
+    }
+
+    .contact-form{
+      background:white;
+      padding:40px;
+      border-radius:25px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .contact-form h3{
+      font-size:34px;
+      margin-bottom:20px;
+      color:#7b0000;
+    }
+
+    .form-group{
+      margin-bottom:20px;
+    }
+
+    .form-group input,
+    .form-group textarea{
+      width:100%;
+      padding:15px;
+      border-radius:12px;
+      border:1px solid #ddd;
+      font-size:16px;
+      font-family:'Noto Serif', serif;
+    }
+
+    .form-group textarea{
+      min-height:140px;
+      resize:vertical;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#430000;
+      color:white;
+      padding:60px 0 20px;
+      margin-top:50px;
+    }
+
+    .footer-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+      margin-bottom:40px;
+    }
+
+    .footer-box h3{
+      margin-bottom:20px;
+      color:#ffd777;
+      font-size:26px;
+    }
+
+    .footer-box p,
+    .footer-box li{
+      margin-bottom:12px;
+      color:#eee;
+    }
+
+    .footer-box ul{
+      list-style:none;
+    }
+
+    .social-links{
+      display:flex;
+      gap:15px;
+      margin-top:20px;
+    }
+
+    .social-links a{
+      width:45px;
+      height:45px;
+      border-radius:50%;
+      background:#b8860b;
+      color:white;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      transition:0.3s;
+    }
+
+    .social-links a:hover{
+      transform:translateY(-4px);
+    }
+
+    .copyright{
+      border-top:1px solid rgba(255,255,255,0.1);
+      padding-top:20px;
+      text-align:center;
+      color:#ccc;
+    }
+
+    /* FLOATING ZALO */
+
+    .zalo-float{
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      width:70px;
+      height:70px;
+      background:#0084ff;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-size:32px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.3);
+      z-index:999;
+      animation:pulse 1.5s infinite;
+    }
+
+    @keyframes pulse{
+      0%{
+        transform:scale(1);
+      }
+
+      50%{
+        transform:scale(1.1);
+      }
+
+      100%{
+        transform:scale(1);
+      }
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:992px){
+
+      .top-header{
+        flex-direction:column;
+      }
+
+      nav ul{
+        justify-content:center;
+      }
+
+      .hero-content h1{
+        font-size:60px;
+      }
+
+      .giapha-wrapper,
+      .contact-grid{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media(max-width:768px){
+
+      .site-title{
+        font-size:38px;
+      }
+
+      .hero{
+        min-height:500px;
+      }
+
+      .hero-content h1{
+        font-size:46px;
+      }
+
+      .hero-content p{
+        font-size:20px;
+      }
+
+      nav ul li a{
+        font-size:15px;
+        padding:12px 14px;
+      }
+
+      .section-title h2{
+        font-size:34px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container top-header">
+
+    <div class="logo-area">
+      <div class="logo-circle">族</div>
+
+      <div class="site-title">
+        GIA TỘC<br>
+        VÕ VĂN
+      </div>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="#home"><i class="fa-solid fa-house"></i> Trang chủ</a></li>
+        <li><a href="#news"><i class="fa-solid fa-newspaper"></i> Tin Tức</a></li>
+        <li><a href="#gallery"><i class="fa-solid fa-image"></i> Hình Ảnh</a></li>
+        <li><a href="#giapha"><i class="fa-solid fa-book-open"></i> Gia Phả</a></li>
+        <li><a href="#scholarship"><i class="fa-solid fa-graduation-cap"></i> Khuyến Học</a></li>
+        <li><a href="#contact"><i class="fa-solid fa-phone"></i> Liên hệ</a></li>
+      </ul>
+    </nav>
+
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="container">
+
+    <div class="hero-content">
+      <h1>Gia Tộc Võ Văn</h1>
+
+      <p>
+        Uống nước nhớ nguồn - Gìn giữ truyền thống - Kết nối con cháu -
+        Phát huy tinh thần hiếu học và đoàn kết gia tộc.
+      </p>
+
+      <div class="hero-btns">
+        <a href="#giapha" class="btn btn-primary">Xem Gia Phả</a>
+        <a href="#contact" class="btn btn-outline">Liên Hệ</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="news">
+  <div class="container">
+
+    <div class="section-title">
+      <h2>Tin Tức Gia Tộc</h2>
+      <p>Cập nhật các hoạt động, sự kiện và thông báo mới nhất của gia tộc Võ Văn</p>
+    </div>
+
+    <div class="news-grid">
+
+      <div class="news-card">
+        <img src="https://images.unsplash.com/photo-1514565131-fce0801e5785?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="news-content">
+          <h3>Lễ Giỗ Tổ Gia Tộc Võ Văn 2026</h3>
+
+          <p>
+            Gia tộc tổ chức lễ giỗ tổ thường niên nhằm tưởng nhớ tổ tiên,
+            kết nối bà con dòng họ và gìn giữ truyền thống lâu đời.
+          </p>
+
+          <div class="news-meta">
+            <span><i class="fa-solid fa-calendar"></i> 12/03/2026</span>
+            <span><i class="fa-solid fa-user"></i> Ban Quản Trị</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="news-content">
+          <h3>Họp Mặt Con Cháu Toàn Quốc</h3>
+
+          <p>
+            Chương trình gặp mặt nhằm gắn kết các chi họ trên toàn quốc,
+            giao lưu và chia sẻ những giá trị truyền thống của gia tộc.
+          </p>
+
+          <div class="news-meta">
+            <span><i class="fa-solid fa-calendar"></i> 01/05/2026</span>
+            <span><i class="fa-solid fa-user"></i> Hội Đồng Gia Tộc</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="news-content">
+          <h3>Khuyến Học Gia Tộc Võ Văn</h3>
+
+          <p>
+            Trao thưởng và tuyên dương các cháu đạt thành tích xuất sắc,
+            góp phần phát triển truyền thống hiếu học của dòng họ.
+          </p>
+
+          <div class="news-meta">
+            <span><i class="fa-solid fa-calendar"></i> 15/06/2026</span>
+            <span><i class="fa-solid fa-user"></i> Ban Khuyến Học</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="container">
+
+    <div class="section-title">
+      <h2>Hình Ảnh Hoạt Động</h2>
+      <p>Một số hình ảnh nổi bật của gia tộc Võ Văn</p>
+    </div>
+
+    <div class="gallery-grid">
+
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop">
+        <div class="gallery-overlay">Nhà Thờ Tộc</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?q=80&w=1200&auto=format&fit=crop">
+        <div class="gallery-overlay">Lễ Giỗ Tổ</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop">
+        <div class="gallery-overlay">Họp Mặt Gia Đình</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?q=80&w=1200&auto=format&fit=crop">
+        <div class="gallery-overlay">Quỹ Khuyến Học</div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section id="giapha">
+  <div class="container">
+
+    <div class="giapha-wrapper">
+
+      <div class="giapha-image">
+        <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=1200&auto=format&fit=crop">
+      </div>
+
+      <div class="giapha-content">
+
+        <h2>Gia Phả Gia Tộc Võ Văn</h2>
+
+        <p>
+          Gia phả là nơi lưu giữ nguồn cội, truyền thống và lịch sử phát triển
+          của dòng họ Võ Văn qua nhiều thế hệ.
+        </p>
+
+        <p>
+          Website hỗ trợ lưu trữ thông tin con cháu, sơ đồ gia phả,
+          hình ảnh, tư liệu quý và các hoạt động của gia tộc.
+        </p>
+
+        <ul class="feature-list">
+          <li><i class="fa-solid fa-check"></i> Quản lý thông tin gia phả</li>
+          <li><i class="fa-solid fa-check"></i> Lưu trữ hình ảnh và tư liệu</li>
+          <li><i class="fa-solid fa-check"></i> Cập nhật hoạt động dòng họ</li>
+          <li><i class="fa-solid fa-check"></i> Hỗ trợ khuyến học gia tộc</li>
+          <li><i class="fa-solid fa-check"></i> Kết nối con cháu mọi miền</li>
+        </ul>
+
+        <a href="#" class="btn btn-primary">Xem Chi Tiết Gia Phả</a>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section class="scholarship" id="scholarship">
+  <div class="container">
+
+    <div class="section-title">
+      <h2>Khuyến Học Gia Tộc</h2>
+      <p>Phát huy truyền thống hiếu học và hỗ trợ thế hệ trẻ phát triển</p>
+    </div>
+
+    <div class="scholar-grid">
+
+      <div class="scholar-card">
+        <i class="fa-solid fa-award"></i>
+        <h3>Học Sinh Giỏi</h3>
+        <p>
+          Tuyên dương và khen thưởng các cháu đạt thành tích học tập xuất sắc.
+        </p>
+      </div>
+
+      <div class="scholar-card">
+        <i class="fa-solid fa-school"></i>
+        <h3>Hỗ Trợ Học Tập</h3>
+        <p>
+          Hỗ trợ học sinh có hoàn cảnh khó khăn vươn lên trong học tập.
+        </p>
+      </div>
+
+      <div class="scholar-card">
+        <i class="fa-solid fa-book"></i>
+        <h3>Quỹ Khuyến Học</h3>
+        <p>
+          Xây dựng quỹ học tập nhằm duy trì và phát triển thế hệ tương lai.
+        </p>
+      </div>
+
+      <div class="scholar-card">
+        <i class="fa-solid fa-users"></i>
+        <h3>Kết Nối Con Cháu</h3>
+        <p>
+          Tạo môi trường giao lưu và phát triển giữa các thế hệ trong gia tộc.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+
+    <div class="section-title">
+      <h2>Liên Hệ</h2>
+      <p>Thông tin liên hệ và gửi góp ý đến Ban Quản Trị Gia Tộc</p>
+    </div>
+
+    <div class="contact-grid">
+
+      <div class="contact-info">
+        <h3>Thông Tin Liên Hệ</h3>
+
+        <div class="contact-item">
+          <i class="fa-solid fa-location-dot"></i>
+
+          <div>
+            <h4>Địa chỉ</h4>
+            <p>Từ Đường Gia Tộc Võ Văn, Việt Nam</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <i class="fa-solid fa-phone"></i>
+
+          <div>
+            <h4>Điện thoại</h4>
+            <p>0123 456 789</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <i class="fa-solid fa-envelope"></i>
+
+          <div>
+            <h4>Email</h4>
+            <p>giatocvovan@gmail.com</p>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <i class="fa-solid fa-globe"></i>
+
+          <div>
+            <h4>Website</h4>
+            <p>www.giatocvovan.vn</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="contact-form">
+        <h3>Gửi Liên Hệ</h3>
+
+        <form>
+
+          <div class="form-group">
+            <input type="text" placeholder="Họ và tên">
+          </div>
+
+          <div class="form-group">
+            <input type="email" placeholder="Email">
+          </div>
+
+          <div class="form-group">
+            <input type="text" placeholder="Số điện thoại">
+          </div>
+
+          <div class="form-group">
+            <textarea placeholder="Nội dung liên hệ..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Gửi Thông Tin</button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div class="footer-box">
+        <h3>Gia Tộc Võ Văn</h3>
+
+        <p>
+          Kết nối con cháu - Gìn giữ truyền thống - Hướng về cội nguồn.
+        </p>
+
+        <div class="social-links">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#"><i class="fa-brands fa-zalo"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-box">
+        <h3>Menu</h3>
+
+        <ul>
+          <li>Trang chủ</li>
+          <li>Tin tức</li>
+          <li>Hình ảnh</li>
+          <li>Gia phả</li>
+          <li>Khuyến học</li>
+          <li>Liên hệ</li>
+        </ul>
+      </div>
+
+      <div class="footer-box">
+        <h3>Thông Tin</h3>
+
+        <p><i class="fa-solid fa-phone"></i> 0123 456 789</p>
+        <p><i class="fa-solid fa-envelope"></i> giatocvovan@gmail.com</p>
+        <p><i class="fa-solid fa-location-dot"></i> Việt Nam</p>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      © 2026 Gia Tộc Võ Văn - All Rights Reserved.
+    </div>
+
+  </div>
+</footer>
+
+<a href="#" class="zalo-float">
+  <i class="fa-solid fa-comment"></i>
+</a>
+
+<script>
+
+  // Smooth scroll menu
+
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+
+    anchor.addEventListener('click', function(e){
+
+      e.preventDefault();
+
+      const target = document.querySelector(this.getAttribute('href'));
+
+      if(target){
+
+        window.scrollTo({
+          top:target.offsetTop - 80,
+          behavior:'smooth'
+        });
+      }
+
+    });
+
+  });
+
+  // Form submit demo
+
+  const form = document.querySelector('form');
+
+  form.addEventListener('submit', function(e){
+
+    e.preventDefault();
+
+    alert('Gửi thông tin thành công!');
+
+    form.reset();
+
+  });
+
+</script>
+
+</body>
+</html>
+```
+
+## Hướng dẫn sử dụng
+
+* Lưu file với tên: `index.html`
+* Mở bằng trình duyệt Chrome hoặc Edge để xem.
+* Có thể đưa lên hosting hoặc GitHub Pages để chạy online.
+* Responsive đầy đủ cho điện thoại và máy tính.
+* Đã tích hợp:
+
+  * Menu điều hướng
+  * Tin tức
+  * Thư viện hình ảnh
+  * Gia phả
+  * Khuyến học
+  * Form liên hệ
+  * Icon mạng xã hội
+  * Nút Zalo nổi
+  * Hiệu ứng cuộn mượt
